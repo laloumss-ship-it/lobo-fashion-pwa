@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <title>Lobo Fashion — PWA</title>
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#3b82f6">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Lobo Fashion</h1>
+    <div class="controls">
+      <button id="btnToggleMap">Usar mapa: detectando...</button>
+      <button id="btnAddToHome" style="display:none">Instalar</button>
+    </div>
+  </header>
+  <main id="app">
+    <section id="home" class="page active">
+      <h2>Bienvenido</h2>
+      <p>Explora tiendas de Cochabamba, sube tu comprobante y gana puntos.</p>
+      <div class="card">
+        <button id="btnGoMap">Ir al mapa</button>
+        <button id="btnProfile">Perfil</button>
+        <button id="btnRewards">Recompensas</button>
+      </div>
+    </section>
+
+    <section id="map" class="page" aria-hidden="true">
+      <h2>Mapa</h2>
+      <div id="mapContainer">
+        <div id="googleMap" class="mapLayer" style="display:none"></div>
+        <canvas id="localMap" class="mapLayer"></canvas>
+      </div>
+      <div class="map-controls">
+        <div class="movement">
+          <button data-dir="up">↑</button>
+          <div>
+            <button data-dir="left">←</button>
+            <button data-dir="right">→</button>
+          </div>
+          <button data-dir="down">↓</button>
+        </div>
+        <button id="btnBackFromMap">Volver</button>
+      </div>
+    </section>
+
+    <section id="profile" class="page" aria-hidden="true">
+      <h2>Perfil del Lobo</h2>
+      <div class="profile-row">
+        <div class="avatar">🐺</div>
+        <div>
+          <p>Puntos: <span id="points">0</span></p>
+          <p id="statusStorage">Almacenamiento: local</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <label class="file-btn">Tomar foto / Subir comprobante
+          <input id="fileInput" type="file" accept="image/*" capture="environment" />
+        </label>
+        <div id="previewWrap"></div>
+        <button id="btnUpload" disabled>Subir comprobante</button>
+      </div>
+
+      <button id="btnBackFromProfile">Volver</button>
+    </section>
+
+    <section id="rewards" class="page" aria-hidden="true">
+      <h2>Recompensas</h2>
+      <p>Puntos disponibles: <strong id="rewardsPoints">0</strong></p>
+      <button id="btnRedeem">Canjear 100 pts → 10%</button>
+      <button id="btnBackFromRewards">Volver</button>
+    </section>
+
+  </main>
+
+  <footer class="footer">Lobo Fashion — Demo PWA • Cochabamba</footer>
+
+  <script src="main.js"></script>
+  <script>
+    // register service worker
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function() {
+        navigator.serviceWorker.register('/sw.js').then(function(reg){ console.log('SW registrado', reg); }).catch(console.error);
+      });
+    }
+  </script>
+</body>
+</html>
